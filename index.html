@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOILUTION — Discover Your Soil, Understand Your Earth</title>
+  <meta name="description" content="SOILUTION is an interactive soil education platform. Explore six soil types, identify your soil with a guided quiz, compare soils side by side, and discover which crops grow best in each soil." />
+  <meta name="theme-color" content="#14502F" />
+  <meta property="og:title" content="SOILUTION — Discover Your Soil, Understand Your Earth" />
+  <meta property="og:description" content="Explore soil types, understand their properties, and discover which crops grow best in each soil." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314502F'/%3E%3Cpath d='M16 8c5 3 7 6 7 9a7 7 0 0 1-14 0c0-3 2-6 7-9z' fill='%2395D5B2'/%3E%3Cpath d='M16 13v11' stroke='%2314502F' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- =====================================================================
+       SVG ICON SPRITE — reusable symbols, referenced anywhere as <use href="#i-leaf">
+       ===================================================================== -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5M11 18l-6-6 6-6"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M6 11l6-6 6 6"/>
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m4 12.5 5 5L20 6.5"/>
+    </symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h7M4 18h7M17 4v16M13 8l4-4 4 4M13 16l4 4 4-4"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+      <path d="M12 9v4M12 17h.01"/>
+    </symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2.7 6.9 8.5a7.2 7.2 0 1 0 10.2 0L12 2.7Z"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>
+    </symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0 0V4.5a1.5 1.5 0 0 1 3 0V11m0 0V6.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.6a6 6 0 0 1-4.7-2.3L4 14.5a1.7 1.7 0 0 1 2.6-2.1L9 15"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21.5 2.5 10.5 13.5M21.5 2.5l-7 19-4-8-8-4 19-7Z"/>
+    </symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21V9"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8Z"/><path d="M12 10c0-4 3.5-6.5 8-6.5 0 4.5-3.5 6.5-8 6.5Z"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.5 3h3.2l-7 8 8.3 10h-6.5l-5-6.2-5.8 6.2H1.5l7.5-8.6L1 3h6.6l4.6 5.8L17.5 3Zm-1.1 16.1h1.8L7.7 4.8H5.8l10.6 14.3Z"/>
+    </symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M23 12s0-3.6-.5-5.3a2.8 2.8 0 0 0-2-2C18.8 4.2 12 4.2 12 4.2s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2C1 8.4 1 12 1 12s0 3.6.5 5.3a2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2C23 15.6 23 12 23 12ZM9.8 15.5v-7l6 3.5-6 3.5Z"/>
+    </symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6.5 0h3.8v1.7h.05a4.2 4.2 0 0 1 3.75-2c4 0 4.75 2.5 4.75 5.8V21h-4v-5.6c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21h-4V9Z"/>
+    </symbol>
+  </svg>
+
+  <!-- =====================================================================
+       HEADER
+       ===================================================================== -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header site-header--transparent" id="siteHeader">
+    <div class="site-header__inner">
+      <a href="#home" class="brand" aria-label="SOILUTION home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3c4.5 2.6 6.5 5.4 6.5 8.2A6.5 6.5 0 0 1 5.5 11.2C5.5 8.4 7.5 5.6 12 3Z" fill="#14502F" opacity=".85"/>
+            <path d="M12 7v10M12 11l3-2M12 14l-3-2" stroke="#FDFBF6" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M4 20h16" stroke="#14502F" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SOILUTION</span>
+          <span class="brand-tagline">Soil Intelligence</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#home" class="nav-link is-active">Home</a>
+        <a href="#soils" class="nav-link">Soil Types</a>
+        <a href="#identify" class="nav-link">Identify</a>
+        <a href="#crops" class="nav-link">Crops</a>
+        <a href="#knowledge" class="nav-link">Knowledge</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-search" role="search">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" id="headerSearch" placeholder="Search soil types…" aria-label="Search soil types" autocomplete="off" />
+        </div>
+        <a href="#identify" class="btn btn--primary btn--sm">
+          <svg aria-hidden="true"><use href="#i-sprout"/></svg>
+          Identify My Soil
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile navigation drawer -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="header-search mobile-search" role="search">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="mobileSearch" placeholder="Search soil types…" aria-label="Search soil types" autocomplete="off" />
+    </div>
+    <ul>
+      <li><a href="#home">Home <svg><use href="#i-arrow-right"/></svg></a></li>
+      <li><a href="#soils">Soil Types <svg><use href="#i-arrow-right"/></svg></a></li>
+      <li><a href="#compare">Compare Soils <svg><use href="#i-arrow-right"/></svg></a></li>
+      <li><a href="#identify">Identify My Soil <svg><use href="#i-arrow-right"/></svg></a></li>
+      <li><a href="#crops">Crop Guide <svg><use href="#i-arrow-right"/></svg></a></li>
+      <li><a href="#knowledge">Soil Knowledge <svg><use href="#i-arrow-right"/></svg></a></li>
+      <li><a href="#faq">FAQ <svg><use href="#i-arrow-right"/></svg></a></li>
+      <li><a href="#about">About &amp; Contact <svg><use href="#i-arrow-right"/></svg></a></li>
+    </ul>
+    <a href="#identify" class="btn btn--primary btn--block">
+      <svg aria-hidden="true"><use href="#i-sprout"/></svg> Start the soil quiz
+    </a>
+  </div>
+
+  <main id="main">
+    <!-- ===================================================================
+         HERO
+         =================================================================== -->
+    <section class="hero" id="home">
+      <div class="hero__media">
+        <img src="images/hero-soil.jpg" alt="Hands holding rich dark soil with a young green seedling above a sunlit field" fetchpriority="high" />
+      </div>
+      <div class="hero__scrim"></div>
+      <div class="hero__grain"></div>
+      <div class="hero__aurora" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <div class="hero__eyebrow anim">
+            <span class="dot">🌱</span>
+            <span>Soil education, made simple</span>
+          </div>
+
+          <h1 class="hero__title anim"><span class="word">SOILUTION</span></h1>
+          <p class="hero__tagline anim">Discover Your Soil, Understand Your Earth.</p>
+          <p class="hero__desc anim">
+            Explore different soil types, understand their properties, and discover
+            which crops grow best in each soil.
+          </p>
+
+          <div class="hero__actions anim">
+            <a href="#soils" class="btn btn--leaf">
+              Explore Soil Types
+              <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="#identify" class="btn btn--on-dark">
+              <svg aria-hidden="true"><use href="#i-sprout"/></svg>
+              Identify My Soil
+            </a>
+          </div>
+
+          <div class="hero__stats anim">
+            <div class="hero-stat">
+              <span class="hero-stat__num" data-count="6" data-suffix="">0</span>
+              <span class="hero-stat__label">Soil types</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat__num" data-count="48" data-suffix="+">0</span>
+              <span class="hero-stat__label">Crop matches</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat__num" data-count="5" data-suffix="">0</span>
+              <span class="hero-stat__label">Quiz questions</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat__num" data-count="100" data-suffix="%">0</span>
+              <span class="hero-stat__label">Free to use</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating soil snapshot cards (decorative data preview) -->
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero-card">
+            <div class="hero-card__top">
+              <span class="hero-card__swatch" style="background:linear-gradient(140deg,#E4CFB4,#D9A44B)"></span>
+              <div>
+                <div class="hero-card__name">Sandy Soil</div>
+                <div class="hero-card__meta">Fast draining</div>
+              </div>
+            </div>
+            <div class="hero-card__bars">
+              <div class="hero-bar"><span class="hero-bar__label">Moisture</span><span class="hero-bar__track"><span class="hero-bar__fill" style="--w:25%"></span></span></div>
+              <div class="hero-bar"><span class="hero-bar__label">Drainage</span><span class="hero-bar__track"><span class="hero-bar__fill" style="--w:92%"></span></span></div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card__top">
+              <span class="hero-card__swatch" style="background:linear-gradient(140deg,#B7E4C7,#4F7D4A)"></span>
+              <div>
+                <div class="hero-card__name">Loamy Soil</div>
+                <div class="hero-card__meta">Best all-rounder</div>
+              </div>
+            </div>
+            <div class="hero-card__bars">
+              <div class="hero-bar"><span class="hero-bar__label">Moisture</span><span class="hero-bar__track"><span class="hero-bar__fill" style="--w:74%"></span></span></div>
+              <div class="hero-bar"><span class="hero-bar__label">Drainage</span><span class="hero-bar__track"><span class="hero-bar__fill" style="--w:68%"></span></span></div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card__top">
+              <span class="hero-card__swatch" style="background:linear-gradient(140deg,#C08457,#A8563F)"></span>
+              <div>
+                <div class="hero-card__name">Clay Soil</div>
+                <div class="hero-card__meta">Nutrient rich</div>
+              </div>
+            </div>
+            <div class="hero-card__bars">
+              <div class="hero-bar"><span class="hero-bar__label">Moisture</span><span class="hero-bar__track"><span class="hero-bar__fill" style="--w:90%"></span></span></div>
+              <div class="hero-bar"><span class="hero-bar__label">Drainage</span><span class="hero-bar__track"><span class="hero-bar__fill" style="--w:22%"></span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#soils" class="hero__cue" aria-label="Scroll to soil types">
+        <span class="line"></span>
+        Scroll to explore
+      </a>
+
+      <!-- Decorative soil horizons that blend the hero into the next section -->
+      <div class="hero__strata" aria-hidden="true" data-parallax="0.22">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+          <path fill="#4A3223" opacity=".45" d="M0,18 C180,44 360,52 540,40 C720,28 900,4 1080,14 C1260,24 1350,44 1440,38 L1440,100 L0,100 Z"/>
+          <path fill="#6B4A32" opacity=".62" d="M0,44 C200,66 420,72 640,62 C860,52 1080,30 1260,38 C1350,42 1400,52 1440,56 L1440,100 L0,100 Z"/>
+          <path fill="#B08D62" opacity=".72" d="M0,66 C240,82 480,86 720,78 C960,70 1200,58 1440,68 L1440,100 L0,100 Z"/>
+          <path fill="#FDFBF6" d="M0,84 C260,94 520,96 760,90 C1000,84 1240,78 1440,86 L1440,100 L0,100 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TICKER — maximalist marquee of the six soils
+         =================================================================== -->
+    <section class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span class="ticker__item"><i></i>Sandy Soil</span>
+          <span class="ticker__item"><i></i>Clay Soil</span>
+          <span class="ticker__item ticker__item--accent"><i></i>Silt Soil</span>
+          <span class="ticker__item"><i></i>Loamy Soil</span>
+          <span class="ticker__item"><i></i>Peaty Soil</span>
+          <span class="ticker__item ticker__item--accent"><i></i>Chalky Soil</span>
+          <span class="ticker__item"><i></i>6 soil types</span>
+          <span class="ticker__item"><i></i>48+ crop matches</span>
+          <span class="ticker__item"><i></i>5-question ID quiz</span>
+          <span class="ticker__item"><i></i>100% free</span>
+        </div>
+        <div class="ticker__group">
+          <span class="ticker__item"><i></i>Sandy Soil</span>
+          <span class="ticker__item"><i></i>Clay Soil</span>
+          <span class="ticker__item ticker__item--accent"><i></i>Silt Soil</span>
+          <span class="ticker__item"><i></i>Loamy Soil</span>
+          <span class="ticker__item"><i></i>Peaty Soil</span>
+          <span class="ticker__item ticker__item--accent"><i></i>Chalky Soil</span>
+          <span class="ticker__item"><i></i>6 soil types</span>
+          <span class="ticker__item"><i></i>48+ crop matches</span>
+          <span class="ticker__item"><i></i>5-question ID quiz</span>
+          <span class="ticker__item"><i></i>100% free</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VALUE STRIP — three reasons the platform is different
+         =================================================================== -->
+    <section class="section section--strip" id="why" aria-label="Why SOILUTION">
+      <div class="container">
+        <div class="why-grid">
+          <article class="why-card" data-reveal="3d">
+            <span class="why-card__index" aria-hidden="true">01</span>
+            <span class="why-card__icon" aria-hidden="true">🌍</span>
+            <div>
+              <h3>Six soils, documented properly</h3>
+              <p>Texture, drainage, water-holding capacity, pH, advantages, drawbacks and crops — for every type.</p>
+            </div>
+          </article>
+          <article class="why-card" data-reveal="3d" style="--reveal-delay:90ms">
+            <span class="why-card__index" aria-hidden="true">02</span>
+            <span class="why-card__icon" aria-hidden="true">🔬</span>
+            <div>
+              <h3>A quiz that mimics the field</h3>
+              <p>The same feel, ribbon and drainage tests agronomists use — scored in about a minute.</p>
+            </div>
+          </article>
+          <article class="why-card" data-reveal="3d" style="--reveal-delay:180ms">
+            <span class="why-card__index" aria-hidden="true">03</span>
+            <span class="why-card__icon" aria-hidden="true">🌾</span>
+            <div>
+              <h3>Crop matches you can act on</h3>
+              <p>Pick a soil for your crop, or a crop for your soil. Answers, not guesswork.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SOIL TYPES
+         =================================================================== -->
+        <section class="section" id="soils">
+      <div class="clay-blobs" aria-hidden="true">
+        <span class="clay-blob clay-blob--1" data-speed="0.16"></span>
+        <span class="clay-blob clay-blob--2 clay-blob--sand" data-speed="0.30"></span>
+      </div>
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">The six great soil families</span>
+          <h2 class="section-title">Types of Soil</h2>
+          <p class="section-lead">
+            Every soil on Earth is a different blend of sand, silt, clay and organic matter.
+            These six types behave in distinct ways — and each one has its own strengths, limits
+            and perfect crop list. Search, filter, or open a full profile to go deeper.
+          </p>
+        </div>
+
+        <!-- Search + filter toolbar (functional, wired in main.js) -->
+        <div class="soil-toolbar" data-reveal>
+          <div class="soil-search">
+            <svg aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="soilSearch" placeholder="Search by soil name, crop or property…" aria-label="Search soil types" autocomplete="off" />
+            <button class="soil-search__clear" id="soilSearchClear" aria-label="Clear search">
+              <svg width="14" height="14" aria-hidden="true"><use href="#i-close"/></svg>
+            </button>
+          </div>
+          <div class="filter-chips" id="soilFilters" role="group" aria-label="Filter soil types">
+            <button class="filter-chip is-active" data-filter="all">All soils</button>
+            <button class="filter-chip" data-filter="fast-draining">Fast draining</button>
+            <button class="filter-chip" data-filter="water-retentive">Water retentive</button>
+            <button class="filter-chip" data-filter="high-fertility">High fertility</button>
+            <button class="filter-chip" data-filter="vegetables">Best for vegetables</button>
+          </div>
+        </div>
+
+        <!-- Cards are rendered from js/data.js for a single source of truth -->
+        <div class="soil-grid" id="soilGrid" aria-live="polite"></div>
+        <noscript>
+          <p style="padding:1rem;background:#F7F3EA;border-radius:12px">
+            Please enable JavaScript to view the interactive soil cards. You can still read about
+            all six soil types on our <a href="#soils">soil profile pages</a>.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         COMPARISON TOOL
+         =================================================================== -->
+    <section class="section section--alt" id="compare">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Side by side</span>
+          <h2 class="section-title">Compare Two Soil Types</h2>
+          <p class="section-lead">
+            Choosing between soils? Put any two head to head and see exactly how they differ in
+            texture, drainage, water retention, pH, fertility and crop suitability.
+          </p>
+        </div>
+
+        <div class="compare-panel" data-reveal>
+          <div class="compare-select">
+            <label for="compareA">Soil A</label>
+            <div class="select-wrap">
+              <select id="compareA"></select>
+            </div>
+          </div>
+          <div class="compare-vs" aria-hidden="true">VS</div>
+          <div class="compare-select">
+            <label for="compareB">Soil B</label>
+            <div class="select-wrap">
+              <select id="compareB"></select>
+            </div>
+          </div>
+        </div>
+
+        <div id="compareOutput" aria-live="polite"></div>
+
+        <div class="compare-note" data-reveal>
+          <svg aria-hidden="true"><use href="#i-info"/></svg>
+          <span>Comparing behaviour, not quality. A "worse" score for drainage may be exactly what a paddy field needs.
+          Always match the soil to the crop, not the other way round.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SOIL IDENTIFICATION QUIZ
+         =================================================================== -->
+    <section class="section section--forest" id="identify">
+      <div class="container">
+        <div class="quiz-shell">
+          <div class="quiz-intro" data-reveal="left">
+            <span class="quiz-intro__badge">🌿 Interactive tool</span>
+            <h2>Identify My Soil</h2>
+            <p>
+              Answer five quick questions about how your soil looks, feels, absorbs water and
+              drains. We will match your answers to the most likely soil type and explain what
+              that means for your land.
+            </p>
+            <ul class="quiz-steps-list">
+              <li><span class="num">1</span> Rub a little moist soil between your fingers</li>
+              <li><span class="num">2</span> Notice how fast water soaks in</li>
+              <li><span class="num">3</span> Look at the colour and any stones</li>
+              <li><span class="num">4</span> Watch what happens after rain</li>
+              <li><span class="num">5</span> Try the ball-and-ribbon test</li>
+            </ul>
+          </div>
+
+          <div class="quiz-card" id="quizCard" data-reveal="right">
+            <!-- Rendered by js/main.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CROP RECOMMENDATIONS
+         =================================================================== -->
+    <section class="section" id="crops">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Match crop to soil</span>
+          <h2 class="section-title">Crop Recommendations</h2>
+          <p class="section-lead">
+            The right crop in the right soil needs less water, less fertiliser and less luck.
+            Pick a soil type to see what grows best in it — or search a crop to find its
+            ideal soil.
+          </p>
+        </div>
+
+        <div class="crops-layout" data-reveal>
+          <div class="crop-tabs" id="cropTabs" role="tablist" aria-label="Soil types"></div>
+          <div class="crop-panel" id="cropPanel" aria-live="polite"></div>
+        </div>
+
+        <!-- Reverse lookup: find the soil for a crop -->
+        <div class="crop-finder" data-reveal>
+          <div class="crop-finder__row">
+            <label for="cropFinder">I want to grow…</label>
+            <input type="text" id="cropFinder" list="cropList" placeholder="Type a crop, e.g. rice, groundnut, lavender" autocomplete="off" />
+            <datalist id="cropList"></datalist>
+            <button class="btn btn--primary btn--sm" id="cropFinderBtn">
+              <svg aria-hidden="true"><use href="#i-search"/></svg> Find my soil
+            </button>
+          </div>
+          <div class="crop-finder__result" id="cropFinderResult">
+            Try <strong>rice</strong>, <strong>groundnut</strong>, <strong>potato</strong> or <strong>lavender</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         KNOWLEDGE
+         =================================================================== -->
+        <section class="section section--alt" id="knowledge">
+      <div class="clay-blobs" aria-hidden="true">
+        <span class="clay-blob clay-blob--3 clay-blob--lilac" data-speed="0.24"></span>
+        <span class="clay-blob clay-blob--2" data-speed="0.12"></span>
+      </div>
+      <div class="container">
+        <div class="knowledge-hero">
+          <div data-reveal="left">
+            <span class="eyebrow">Soil knowledge hub</span>
+            <h2 class="section-title">Understand the Ground Beneath You</h2>
+            <p class="section-lead">
+              Soil is not dirt — it is a living system of minerals, water, air and billions of
+              organisms. Learn what it is made of, why it matters, what threatens it, and how to
+              make any soil better.
+            </p>
+
+            <!-- Soil composition donut chart (pure SVG/CSS) -->
+            <div class="composition">
+              <div class="donut">
+                <svg width="148" height="148" viewBox="0 0 148 148" aria-hidden="true">
+                  <circle cx="74" cy="74" r="60" fill="none" stroke="#E4CFB4" stroke-width="16"
+                          stroke-dasharray="169.6 377" stroke-dashoffset="0" />
+                  <circle cx="74" cy="74" r="60" fill="none" stroke="#8FB8C9" stroke-width="16"
+                          stroke-dasharray="94.2 377" stroke-dashoffset="-169.6" />
+                  <circle cx="74" cy="74" r="60" fill="none" stroke="#95D5B2" stroke-width="16"
+                          stroke-dasharray="94.2 377" stroke-dashoffset="-263.8" />
+                  <circle cx="74" cy="74" r="60" fill="none" stroke="#6B4A32" stroke-width="16"
+                          stroke-dasharray="18.8 377" stroke-dashoffset="-358" />
+                </svg>
+                <div class="donut__center">
+                  <strong>4</strong>
+                  <span>components</span>
+                </div>
+              </div>
+              <div class="donut-legend">
+                <div><i style="background:#E4CFB4"></i> Minerals <b>45%</b></div>
+                <div><i style="background:#8FB8C9"></i> Water <b>25%</b></div>
+                <div><i style="background:#95D5B2"></i> Air <b>25%</b></div>
+                <div><i style="background:#6B4A32"></i> Organic matter <b>5%</b></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="knowledge-figure" data-reveal="right">
+            <img src="images/knowledge-cover.jpg" alt="Terraced farmland showing layered soil and green crops in morning light" loading="lazy" />
+            <p class="knowledge-figure__caption">
+              🌍 Healthy topsoil is only 5–25 cm deep — and it takes centuries to build.
+            </p>
+          </div>
+        </div>
+
+        <div class="knowledge-grid" id="knowledgeGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FACTS
+         =================================================================== -->
+    <section class="section section--forest" id="facts">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">Did you know?</span>
+          <h2 class="section-title">Interesting Soil Facts</h2>
+          <p class="section-lead">A handful of facts that change how you look at the ground.</p>
+        </div>
+
+        <div class="fact-stage" data-reveal="scale">
+          <div class="fact-body">
+            <span class="fact-icon" id="factIcon">🌍</span>
+            <p class="fact-text" id="factText">Around 95% of our food starts in the soil — yet we can only see a thin layer of it.</p>
+            <div class="fact-controls">
+              <button class="fact-nav" id="factPrev" aria-label="Previous fact">
+                <svg aria-hidden="true"><use href="#i-arrow-left"/></svg>
+              </button>
+              <div class="fact-dots" id="factDots" aria-hidden="true"></div>
+              <button class="fact-nav" id="factNext" aria-label="Next fact">
+                <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FAQ
+         =================================================================== -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">Questions &amp; answers</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-lead">Everything learners, farmers and gardeners ask us most.</p>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ABOUT + CONTACT
+         =================================================================== -->
+        <section class="section section--alt" id="about">
+      <div class="clay-blobs" aria-hidden="true">
+        <span class="clay-blob clay-blob--3 clay-blob--sand" data-speed="0.22"></span>
+        <span class="clay-blob clay-blob--1" data-speed="0.10"></span>
+      </div>
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy" data-reveal="left">
+            <span class="eyebrow">About SOILUTION</span>
+            <h2 class="section-title">Built for anyone who works the land</h2>
+            <p>
+              SOILUTION began with a simple observation: most people stand on soil every day and
+              know almost nothing about it. Farmers make decisions worth a whole season on a guess
+              about their soil. Students memorise soil names for exams and forget them a week later.
+            </p>
+            <p>
+              So we built a free, visual, interactive platform that turns soil science into
+              something you can actually use — clear profiles for the six major soil types, a guided
+              identification quiz, an honest comparison tool, and crop guidance grounded in how soil
+              really behaves.
+            </p>
+            <p>
+              Our content is designed for students, smallholder farmers, home gardeners and anyone
+              curious about the ground beneath their feet. It is educational guidance, not a
+              substitute for a laboratory soil test.
+            </p>
+
+            <div class="about-values">
+              <div class="about-value">
+                <span class="about-value__icon">🔬</span>
+                <div>
+                  <h4>Science-first, jargon-light</h4>
+                  <p>Every claim is grounded in agronomy and soil science, written in plain language.</p>
+                </div>
+              </div>
+              <div class="about-value">
+                <span class="about-value__icon">🌱</span>
+                <div>
+                  <h4>Practical by design</h4>
+                  <p>Every soil profile ends with what to grow and how to improve what you have.</p>
+                </div>
+              </div>
+              <div class="about-value">
+                <span class="about-value__icon">🤝</span>
+                <div>
+                  <h4>Free and open</h4>
+                  <p>No accounts, no paywalls. Use it in classrooms, fields and gardens.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card" data-reveal="right">
+            <h3>Get in touch</h3>
+            <p>Questions, corrections or classroom use? Send us a message and we will reply.</p>
+
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="cName">Your name</label>
+                  <input type="text" id="cName" name="name" placeholder="Aarav Sharma" required />
+                  <span class="field-error">Please enter your name.</span>
+                </div>
+                <div class="field">
+                  <label for="cEmail">Email</label>
+                  <input type="email" id="cEmail" name="email" placeholder="you@example.com" required />
+                  <span class="field-error">Please enter a valid email address.</span>
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:1rem">
+                <label for="cTopic">I am a…</label>
+                <select id="cTopic" name="topic">
+                  <option>Student</option>
+                  <option>Farmer</option>
+                  <option>Gardener</option>
+                  <option>Teacher</option>
+                  <option>Researcher</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:1.2rem">
+                <label for="cMessage">Message</label>
+                <textarea id="cMessage" name="message" placeholder="Tell us what you are working on…" required></textarea>
+                <span class="field-error">Please write a short message.</span>
+              </div>
+              <button type="submit" class="btn btn--primary btn--block">
+                <svg aria-hidden="true"><use href="#i-send"/></svg>
+                Send message
+              </button>
+            </form>
+
+            <div class="contact-meta">
+              <div class="contact-meta__item">
+                <svg aria-hidden="true"><use href="#i-mail"/></svg>
+                <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6e060b0202012e1d0107021b1a07010040011c09">[email&#160;protected]</a></span>
+              </div>
+              <div class="contact-meta__item">
+                <svg aria-hidden="true"><use href="#i-pin"/></svg>
+                <span>Patna, Bihar, India</span>
+              </div>
+              <div class="contact-meta__item">
+                <svg aria-hidden="true"><use href="#i-globe"/></svg>
+                <span>Open educational resource · free to share</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3c4.5 2.6 6.5 5.4 6.5 8.2A6.5 6.5 0 0 1 5.5 11.2C5.5 8.4 7.5 5.6 12 3Z" fill="#14502F" opacity=".85"/>
+                <path d="M12 7v10M12 11l3-2M12 14l-3-2" stroke="#FDFBF6" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M4 20h16" stroke="#14502F" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">SOILUTION</span>
+              <span class="brand-tagline">Soil Intelligence</span>
+            </span>
+          </a>
+          <p>
+            A free, interactive platform for understanding soil types, matching crops and
+            caring for the ground beneath us.
+          </p>
+          <div class="footer-social">
+            <a href="#home" aria-label="SOILUTION on X"><svg aria-hidden="true"><use href="#i-x"/></svg></a>
+            <a href="#home" aria-label="SOILUTION on Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+            <a href="#home" aria-label="SOILUTION on YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a>
+            <a href="#home" aria-label="SOILUTION on LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Soil types</h4>
+          <ul id="footerSoils">
+            <!-- Links rendered by main.js -->
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#soils">All soil types</a></li>
+            <li><a href="#compare">Compare soils</a></li>
+            <li><a href="#identify">Soil quiz</a></li>
+            <li><a href="#crops">Crop guide</a></li>
+            <li><a href="#knowledge">Knowledge hub</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Stay curious</h4>
+          <p style="font-size:.83rem;line-height:1.6">One short email a month with soil tips, crop notes and field facts.</p>
+          <form class="footer-newsletter" id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="Your email" aria-label="Email address for newsletter" required />
+            <button type="submit" aria-label="Subscribe">
+              <svg aria-hidden="true"><use href="#i-send"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> SOILUTION. Educational guidance only — laboratory testing is recommended for decisions at scale.</p>
+        <nav aria-label="Legal">
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+          <a href="#about">Contact</a>
+          <a href="#home">Back to top</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">
+    <svg aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </button>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/effects.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a71621792e0223e2',t:'MTc5ODUxOTI2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a71621792e0223e2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
